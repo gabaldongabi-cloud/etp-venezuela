@@ -344,8 +344,8 @@ function drawWheel(){
  },selectedCareer,16);
  // Ring 2: industries, selected group
  const industries=groups[selectedGroup].industries;
- drawRing(139,207,industries.map(x=>({name:x.name,color:groups[selectedGroup].color})),[groups[selectedGroup].color],i=>{
-  selectedIndustry=i;selectedCareer=0;showIndustry(i);drawWheel();
+drawRing(industries.map(x=>({name:x.name,color:groups[selectedGroup].color})),139,207,[groups[selectedGroup].color],i=>{
+ selectedIndustry=i;selectedCareer=0;showIndustry(i);drawWheel();
  },selectedIndustry,17);
  // Ring 1: six strategic groupings
  drawRing(groups,76,135,groups.map(x=>x.color),i=>{
