@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETP Venezuela | Interactive Learning Wheel</title>
+<style>
+:root {
+  --blue:#24549B;
+  --yellow:#F2C532;
+  --red:#C93646;
+  --green:#37865A;
+  --ink:#24334A;
+  --light:#F4F7FC;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  color:var(--ink);
+  background:var(--light);
+}
+header {
+  background:linear-gradient(120deg,#183D78,#2865AE);
+  color:white;
+  padding:45px 20px;
+  text-align:center;
+}
+header h1 {font-size:clamp(30px,5vw,48px);margin:0 0 12px}
+header p {max-width:720px;margin:auto;line-height:1.6}
+main {max-width:1100px;margin:auto;padding:30px 18px}
+h2 {color:var(--blue)}
+.intro {text-align:center;margin-bottom:30px}
+.profile {
+  background:white;
+  padding:20px;
+  border-radius:16px;
+  margin-bottom:25px;
+  box-shadow:0 3px 14px #1b3d7010;
+}
+select {
+  width:100%;max-width:440px;
+  padding:12px;border:1px solid #ccd5e3;
+  border-radius:9px;font-size:16px;
+}
+.layout {
+  display:grid;
+  grid-template-columns: minmax(280px,1fr) minmax(280px,1fr);
+  gap:28px;align-items:center;
+}
+.wheel {
+  width:100%;max-width:460px;
+  margin:auto;position:relative;
+}
+.wheel svg {width:100%;height:auto;display:block}
+.segment {cursor:pointer;stroke:white;stroke-width:4;transition:opacity .2s}
+.segment:hover {opacity:.82}
+.segment:focus {outline:none;stroke:#172E50;stroke-width:7}
+.wheel-label {font-size:15px;font-weight:bold;fill:white;pointer-events:none}
+.center-circle {fill:white;stroke:#dce4ef;stroke-width:3}
+.center-title {font-size:18px;font-weight:bold;fill:var(--blue)}
+.center-sub {font-size:10px;fill:#53657E}
+.panel {
+  background:white;padding:25px;border-radius:18px;
+  box-shadow:0 4px 18px #1b3d7012;min-height:350px;
+}
+.panel h2 {margin-top:8px}
+.panel p {line-height:1.6}
+.panel ul {padding-left:22px;line-height:1.9}
+.tag {
+  display:inline-block;background:#eaf1fc;color:var(--blue);
+  border-radius:30px;padding:7px 12px;font-size:12px;font-weight:bold;
+}
+.profile-result {
+  background:#f2f6fc;padding:15px;border-radius:12px;margin-top:18px;
+}
+.profile-result strong {color:var(--blue)}
+.steps {
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:12px;margin-top:30px;
+}
+.step {
+  background:white;border-radius:12px;padding:17px;
+  border-top:5px solid var(--blue);
+}
+.step:nth-child(2){border-color:var(--yellow)}
+.step:nth-child(3){border-color:var(--green)}
+.step:nth-child(4){border-color:var(--red)}
+.step p {font-size:14px;line-height:1.5}
+footer {
+  text-align:center;background:#183D78;color:white;
+  padding:25px;margin-top:40px;line-height:1.6;
+}
+@media(max-width:720px){
+  .layout{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ETP – Educación Técnica Profesional</h1>
+  <p>A national pathway connecting student abilities, industries, technical careers and innovation in Venezuela.</p>
+  <p><strong>Venezuela Tierra de Gracia | Educación</strong></p>
+</header>
+
+<main>
+  <section class="intro">
+    <h2>Explore the Four ETP Dimensions</h2>
+    <p>Select a dimension of the wheel to discover how education connects with a student's future.</p>
+  </section>
+
+  <section class="profile">
+    <h3>Start with a student</h3>
+    <p>Choose an example student profile:</p>
+    <select id="profile" onchange="updateProfile()">
+      <option value="robotics">Interested in robotics and technology</option>
+      <option value="agriculture">Interested in agriculture and nature</option>
+      <option value="health">Interested in health and helping people</option>
+      <option value="construction">Interested in construction and design</option>
+    </select>
+  </section>
+
+  <section class="layout">
+    <div class="wheel">
+      <svg viewBox="0 0 400 400" role="group" aria-label="Interactive ETP four-dimension wheel">
+        <path class="segment" tabindex="0" role="button" aria-label="Aptitudes and competencies" onclick="showDimension('aptitudes')" onkeydown="keySelect(event,'aptitudes')" fill="#24549B" d="M200 12 A188 188 0 0 0 12 200 L125 200 A75 75 0 0 1 200 125 Z"/>
+        <path class="segment" tabindex="0" role="button" aria-label="Industries and productive sectors" onclick="showDimension('industry')" onkeydown="keySelect(event,'industry')" fill="#37865A" d="M200 12 A188 188 0 0 1 388 200 L275 200 A75 75 0 0 0 200 125 Z"/>
+        <path class="segment" tabindex="0" role="button" aria-label="Careers and training pathways" onclick="showDimension('careers')" onkeydown="keySelect(event,'careers')" fill="#D99B25" d="M388 200 A188 188 0 0 1 200 388 L200 275 A75 75 0 0 0 275 200 Z"/>
+        <path class="segment" tabindex="0" role="button" aria-label="Technology AI and entrepreneurship" onclick="showDimension('technology')" onkeydown="keySelect(event,'technology')" fill="#C93646" d="M200 388 A188 188 0 0 1 12 200 L125 200 A75 75 0 0 0 200 275 Z"/>
+
+        <text class="wheel-label" x="100" y="105" text-anchor="middle">1. APTITUDES</text>
+        <text class="wheel-label" x="300" y="105" text-anchor="middle">2. INDUSTRY</text>
+        <text class="wheel-label" x="300" y="305" text-anchor="middle">3. CAREERS</text>
+        <text class="wheel-label" x="100" y="305" text-anchor="middle">4. TECHNOLOGY</text>
+
+        <circle class="center-circle" cx="200" cy="200" r="70"/>
+        <text class="center-title" x="200" y="194" text-anchor="middle">ETP</text>
+        <text class="center-sub" x="200" y="213" text-anchor="middle">VENEZUELA</text>
+      </svg>
+      <p style="text-align:center;color:#65758a;font-size:13px">Click any section of the wheel.</p>
+    </div>
+
+    <div class="panel" aria-live="polite">
+      <span class="tag" id="tag">DIMENSION 1</span>
+      <h2 id="title">Aptitudes and Competencies</h2>
+      <h3 id="question">What can I do?</h3>
+      <p id="description">Discover the student's interests, talents and abilities.</p>
+      <ul id="items">
+        <li>Mathematics and reasoning</li>
+        <li>Creativity and design</li>
+        <li>Problem-solving</li>
+        <li>Communication and teamwork</li>
+      </ul>
+      <div class="profile-result">
+        <strong>Student connection</strong>
+        <p id="connection">This student enjoys robotics, mathematics, design and solving problems.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>From student interests to professional opportunities</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>Explore</h3>
+        <strong>Primary school</strong>
+        <p>Discover interests, abilities, professions and occupations.</p>
+      </div>
+      <div class="step">
+        <h3>Develop</h3>
+        <strong>Years 1–3</strong>
+        <p>Build academic, digital and professional competencies.</p>
+      </div>
+      <div class="step">
+        <h3>Specialize</h3>
+        <strong>Years 4–5</strong>
+        <p>Technical training, practical projects and certifications.</p>
+      </div>
+      <div class="step">
+        <h3>Continue</h3>
+        <strong>Future pathways</strong>
+        <p>Technical higher education, university, employment or entrepreneurship.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>ETP – Educación Técnica Profesional</strong><br>
+  Connecting student potential with Venezuela's productive future.
+</footer>
+
+<script>
+const profiles = {
+  robotics: {
+    aptitudes:"Mathematics, creativity, design and problem-solving.",
+    industry:"Manufacturing, automation, energy and technology.",
+    careers:"Electronics, mechatronics, robotics and automation.",
+    technology:"Programming, sensors, artificial intelligence and data analysis."
+  },
+  agriculture: {
+    aptitudes:"Biology, observation, practical skills and environmental awareness.",
+    industry:"Agriculture, livestock and agroindustry.",
+    careers:"Agricultural production, agritech and agroindustry.",
+    technology:"Sensors, smart irrigation, drones and data analysis."
+  },
+  health: {
+    aptitudes:"Empathy, communication, organization and attention to detail.",
+    industry:"Healthcare and human services.",
+    careers:"Healthcare assistance, health administration and clinical support.",
+    technology:"Digital records, medical equipment and applied AI."
+  },
+  construction: {
+    aptitudes:"Spatial thinking, precision, creativity and hands-on skills.",
+    industry:"Construction, maintenance and manufacturing.",
+    careers:"Electrical work, plumbing, technical drawing and construction.",
+    technology:"CAD design, 3D modeling, automation and digital tools."
+  }
+};
+
+const dimensions = {
+  aptitudes:{
+    tag:"DIMENSION 1",
+    title:"Aptitudes and Competencies",
+    question:"What can I do?",
+    description:"Discover the student's interests, talents and abilities.",
+    items:["Mathematics and reasoning","Creativity and design","Problem-solving","Communication and teamwork"],
+    field:"aptitudes"
+  },
+  industry:{
+    tag:"DIMENSION 2",
+    title:"Industries and Productive Sectors",
+    question:"Where can I apply my abilities?",
+    description:"Connect student abilities with Venezuela's productive sectors.",
+    items:["Energy, oil and gas","Manufacturing and automation","Agriculture and agroindustry","Construction and maintenance","Health and human services"],
+    field:"industry"
+  },
+  careers:{
+    tag:"DIMENSION 3",
+    title:"Careers and Training Pathways",
+    question:"How do I prepare?",
+    description:"Explore technical careers, training programs, practical experiences and certifications.",
+    items:["Electronics and mechatronics","Robotics and automation","Technical programs lasting 1, 2 or 3 years","Certifications and further education"],
+    field:"careers"
+  },
+  technology:{
+    tag:"DIMENSION 4",
+    title:"Technology, AI and Entrepreneurship",
+    question:"How can I innovate and develop my potential?",
+    description:"Technology and entrepreneurship strengthen all the other dimensions.",
+    items:["Artificial intelligence","Programming and data analysis","Digital design and fabrication","Entrepreneurship and innovation"],
+    field:"technology"
+  }
+};
+
+function updateProfile(){
+  const key=document.getElementById("profile").value;
+  const d=profiles[key];
+  const active=document.getElementById("tag").dataset.dimension || "aptitudes";
+  document.getElementById("connection").textContent=d[dimensions[active].field];
+}
+
+function showDimension(key){
+  const d=dimensions[key];
+  document.getElementById("tag").textContent=d.tag;
+  document.getElementById("tag").dataset.dimension=key;
+  document.getElementById("title").textContent=d.title;
+  document.getElementById("question").textContent=d.question;
+  document.getElementById("description").textContent=d.description;
+  document.getElementById("items").innerHTML=d.items.map(x=>"<li>"+x+"</li>").join("");
+  updateProfile();
+}
+
+function keySelect(event,key){
+  if(event.key==="Enter" || event.key===" "){
+    event.preventDefault();
+    showDimension(key);
+  }
+}
+showDimension("aptitudes");
+</script>
+</body>
+</html>
