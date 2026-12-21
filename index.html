@@ -7,79 +7,72 @@
 <title>ETP Venezuela | Educación Técnica Profesional</title>
 <style>
 :root{
- --navy:#334799;--purple:#9274B5;--pink:#C65B91;
- --gold:#D9A83F;--teal:#299AA6;--green:#83A95B;
- --orange:#DF7844;--ink:#292B35;--muted:#687080;
- --paper:#f6f7fa;
+ --navy:#334799;--pink:#C65B91;--gold:#D9A83F;
+ --teal:#299AA6;--green:#83A95B;--purple:#9274B5;
+ --orange:#DF7844;--ink:#292D39;--muted:#687080;
+ --bg:#f5f6fa;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);font-family:Arial,sans-serif;color:var(--ink);line-height:1.55}
-header{background:var(--navy);color:white;text-align:center;padding:42px 18px}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--navy);color:white;text-align:center;padding:43px 20px}
 header h1{font-size:clamp(27px,4vw,43px);margin:0}
-header p{max-width:850px;margin:12px auto 0;color:#edf0ff}
+header p{max-width:850px;margin:12px auto 0;color:#e9ecff}
 nav{position:sticky;top:0;z-index:10;background:white;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px;box-shadow:0 2px 9px #0001}
-nav a{color:var(--navy);text-decoration:none;font-weight:bold;padding:8px 12px;border-radius:8px}
-nav a:hover{background:#edf0fa}
-main{max-width:1250px;margin:auto;padding:28px 18px}
+nav a{color:var(--navy);text-decoration:none;font-weight:bold;padding:8px 13px;border-radius:8px}
+nav a:hover{background:#eef0f8}
+main{max-width:1250px;margin:auto;padding:30px 18px}
 section{margin-bottom:58px;scroll-margin-top:85px}
-h2{color:var(--navy);font-size:28px;margin-bottom:8px}
+h2{font-size:28px;color:var(--navy);margin-bottom:8px}
 h3{color:var(--navy)}
-.intro{max-width:900px;color:var(--muted)}
-.layout{display:grid;grid-template-columns:minmax(340px,1.15fr) minmax(280px,.85fr);gap:22px;align-items:center;margin-top:22px}
-.panel,.wheel-panel,.profile,.alliance-panel{background:white;border-radius:17px;padding:20px;box-shadow:0 4px 20px #24345b12}
-.wheel-panel{overflow:hidden}
-#wheel{width:100%;max-width:650px;margin:auto;display:block}
-.segment{cursor:pointer;stroke:white;stroke-width:2;transition:opacity .18s,stroke-width .18s}
-.segment:hover{stroke:#20243a;stroke-width:3;opacity:1}
+.intro{color:var(--muted);max-width:900px}
+.wheel-layout{display:grid;grid-template-columns:minmax(320px,1.15fr) minmax(280px,.85fr);gap:22px;align-items:center;margin-top:22px}
+.wheel-card,.detail-card,.profile,.alliance-card{background:white;border-radius:17px;padding:20px;box-shadow:0 4px 20px #24345b12}
+#wheel{display:block;width:100%;max-width:650px;margin:auto}
+.segment{cursor:pointer;stroke:white;stroke-width:2;transition:opacity .2s,stroke-width .2s}
+.segment:hover{stroke:#20243a;stroke-width:4;opacity:1}
 .segment.selected{stroke:#20243a;stroke-width:4;opacity:1}
-.wheel-label{font-size:10px;font-weight:bold;fill:#fff;text-anchor:middle;pointer-events:none}
-.wheel-label.dark{fill:#333}
-.center{fill:white;stroke:#dfe2ea;stroke-width:3}
+.wheel-label{font-size:10px;font-weight:bold;fill:white;text-anchor:middle;pointer-events:none}
+.center-circle{fill:white;stroke:#dfe2ea;stroke-width:3}
 .center-title{font-size:17px;font-weight:bold;fill:var(--navy);text-anchor:middle}
-.center-sub{font-size:10px;fill:#697080;text-anchor:middle}
-.hint{text-align:center;color:var(--muted);font-size:13px;margin:5px}
-.legend{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:10px}
-.legend span{font-size:12px;padding:5px 9px;border-radius:20px;background:#f0f1f5}
-.detail{min-height:360px}
-.detail h3{font-size:24px;margin:9px 0}
-.detail .question{font-weight:bold;color:var(--navy)}
-.detail ul{padding-left:21px}
-.detail li{margin:7px 0}
+.center-small{font-size:10px;fill:#697080;text-anchor:middle}
+.hint{text-align:center;color:var(--muted);font-size:13px}
+.legend{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+.legend span{font-size:12px;padding:6px 9px;border-radius:20px;background:#f0f1f5}
+.detail-card{min-height:380px}
+.detail-card h3{font-size:24px;margin:10px 0}
+.detail-card ul{padding-left:22px}
+.detail-card li{margin:8px 0}
+.question{font-weight:bold;color:var(--navy)}
 .tag{display:inline-block;background:#edf0fa;color:var(--navy);font-size:12px;font-weight:bold;padding:5px 10px;border-radius:20px}
-.buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
-.buttons button,.primary{
- border:0;border-radius:8px;background:var(--navy);color:white;
- padding:10px 13px;cursor:pointer;font-weight:bold
-}
-.buttons button.secondary{background:#eceef5;color:var(--navy)}
-.buttons button:hover,.primary:hover{filter:brightness(.94)}
-.selection-path{background:#f0f2f8;padding:12px;border-radius:10px;font-size:13px;margin-top:15px}
+.path{background:#f0f2f8;border-radius:10px;padding:12px;margin-top:15px;font-size:13px}
+.action-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:8px;background:var(--navy);color:white;padding:10px 14px;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(.93)}
+button.light{background:#e9edf8;color:var(--navy)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px}
 .profile h3{margin-top:0}
-.profile .stage{border-left:4px solid var(--teal);padding:5px 0 5px 12px;margin:12px 0}
+.stage{border-left:4px solid var(--teal);padding:6px 0 6px 12px;margin:12px 0}
 .stage strong{display:block;color:var(--navy)}
 .note{font-size:13px;color:var(--muted)}
-.committee-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
-.flow-card{background:white;padding:15px;border-radius:12px;box-shadow:0 3px 12px #0000000a}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.flow-card{background:white;padding:15px;border-radius:12px;box-shadow:0 3px 12px #0001}
 .flow-card b{display:block;color:var(--navy);margin-bottom:6px}
-.callout{background:#eef1fa;border-left:5px solid var(--navy);padding:18px;border-radius:10px;margin-top:20px}
+.callout{background:#eef1fa;border-left:5px solid var(--navy);padding:17px;border-radius:10px;margin-top:18px}
 .form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
 label{display:block;font-weight:bold;color:var(--navy);margin-bottom:5px}
-select{width:100%;padding:12px;border:1px solid #cbd0dc;border-radius:8px;background:white;font-size:15px}
+select{width:100%;padding:12px;border:1px solid #cbd0dc;border-radius:8px;background:white;font-size:15px;color:var(--ink)}
 .results{background:#f2f4f9;padding:17px;border-radius:12px;margin-top:17px}
 .results li{margin:7px 0}
 footer{background:#292d3c;color:white;text-align:center;padding:25px}
 @media(max-width:800px){
- .layout{grid-template-columns:1fr}
- .detail{min-height:0}
- .committee-flow{grid-template-columns:repeat(2,1fr)}
+ .wheel-layout{grid-template-columns:1fr}
+ .detail-card{min-height:0}
+ .flow{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:520px){
  main{padding:20px 12px}
- .cards,.form-grid{grid-template-columns:1fr}
- .committee-flow{grid-template-columns:1fr}
- .wheel-label{font-size:9px}
+ .cards,.form-grid,.flow{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -99,37 +92,36 @@ footer{background:#292d3c;color:white;text-align:center;padding:25px}
 <main>
 
 <section id="rueda">
- <h2>La estructura de la ETP: una rueda de oportunidades</h2>
+ <h2>La estructura de la ETP</h2>
  <p class="intro">
- La rueda conecta cuatro niveles. Comienza con el propósito y los intereses del estudiante, identifica los sectores productivos, explora carreras y especialidades, e integra competencias transversales que fortalecen todas las rutas.
- Selecciona cualquier segmento para explorar su contenido.
+ La rueda representa cuatro componentes estratégicos conectados entre sí. El estudiante está en el centro. Selecciona cualquier segmento para explorar las agrupaciones, industrias, carreras y competencias relacionadas.
  </p>
 
- <div class="layout">
-  <div class="wheel-panel">
-   <svg id="wheel" viewBox="0 0 700 700" role="img" aria-label="Rueda interactiva de cuatro anillos de la ETP"></svg>
-   <p class="hint">Selecciona un segmento de cualquiera de los cuatro anillos.</p>
+ <div class="wheel-layout">
+  <div class="wheel-card">
+   <svg id="wheel" viewBox="0 0 700 700" role="img" aria-label="Rueda interactiva de cuatro anillos ETP"></svg>
+   <p class="hint">Haz clic en cualquier segmento de la rueda.</p>
    <div class="legend">
-    <span>1. Agrupaciones estratégicas</span>
+    <span>1. Agrupaciones</span>
     <span>2. Industrias</span>
     <span>3. Carreras</span>
-    <span>4. Competencias transversales</span>
+    <span>4. Transversales</span>
    </div>
   </div>
 
-  <div class="panel detail" id="detail" aria-live="polite">
+  <div class="detail-card" id="detail" aria-live="polite">
    <span class="tag">CENTRO DE LA ETP</span>
    <h3>El estudiante</h3>
    <p class="question">¿Quién soy, qué me interesa y qué puedo desarrollar?</p>
-   <p>El estudiante está en el centro de la ETP. La rueda permite descubrir intereses, explorar oportunidades productivas y construir una trayectoria de formación que puede conducir al trabajo, a estudios superiores o al emprendimiento.</p>
-   <p><strong>Comienza seleccionando uno de los segmentos de la rueda.</strong></p>
+   <p>El estudiante es el punto de partida de la ETP. La rueda permite descubrir intereses, explorar oportunidades productivas y construir una trayectoria de formación que puede conducir al trabajo, a estudios superiores o al emprendimiento.</p>
+   <p>Selecciona un segmento para comenzar.</p>
   </div>
  </div>
 </section>
 
 <section id="trayectorias">
- <h2>De la exploración a una trayectoria profesional</h2>
- <p class="intro">La orientación comienza en 4.º grado de primaria. Los estudiantes conocen ocupaciones, descubren intereses y desarrollan competencias mediante actividades apropiadas para su edad. La trayectoria continúa durante el bachillerato y puede avanzar hacia la especialización técnica.</p>
+ <h2>Trayectorias: de la exploración a una profesión</h2>
+ <p class="intro">La orientación comienza en 4.º grado de primaria. Los estudiantes conocen ocupaciones, descubren intereses y desarrollan competencias mediante actividades apropiadas para su edad. La trayectoria continúa durante el bachillerato y puede avanzar hacia una especialidad técnica.</p>
 
  <div class="cards">
   <article class="profile">
@@ -137,7 +129,7 @@ footer{background:#292d3c;color:white;text-align:center;padding:25px}
    <div class="stage"><strong>4.º a 6.º grado</strong>Exploración de circuitos sencillos, mediciones, energía y seguridad.</div>
    <div class="stage"><strong>Bachillerato: 1.º a 3.º</strong>Fundamentos eléctricos, herramientas, materiales, planos y proyectos.</div>
    <div class="stage"><strong>Especialización técnica</strong>Instalaciones eléctricas residenciales, mantenimiento y prácticas supervisadas.</div>
-   <div class="stage"><strong>Proyección</strong>Auxiliar de electricista residencial, técnico electricista o emprendimiento, según formación y requisitos.</div>
+   <div class="stage"><strong>Proyección profesional</strong>Auxiliar de electricista residencial, técnico electricista o emprendimiento, según formación y requisitos.</div>
   </article>
 
   <article class="profile">
@@ -145,7 +137,7 @@ footer{background:#292d3c;color:white;text-align:center;padding:25px}
    <div class="stage"><strong>4.º a 6.º grado</strong>Exploración del agua, tuberías, presión, mediciones y sistemas de distribución.</div>
    <div class="stage"><strong>Bachillerato: 1.º a 3.º</strong>Materiales, herramientas, lectura de planos, mantenimiento y seguridad.</div>
    <div class="stage"><strong>Especialización técnica</strong>Instalaciones sanitarias, sistemas hidráulicos y prácticas supervisadas.</div>
-   <div class="stage"><strong>Proyección</strong>Auxiliar de plomería, técnico en instalaciones o emprendimiento.</div>
+   <div class="stage"><strong>Proyección profesional</strong>Auxiliar de plomería, técnico en instalaciones o emprendimiento.</div>
   </article>
 
   <article class="profile">
@@ -153,7 +145,7 @@ footer{background:#292d3c;color:white;text-align:center;padding:25px}
    <div class="stage"><strong>4.º a 6.º grado</strong>Exploración de máquinas, mecanismos, movimiento y resolución de problemas.</div>
    <div class="stage"><strong>Bachillerato: 1.º a 3.º</strong>Electricidad, mecánica, automatización, sensores y robótica.</div>
    <div class="stage"><strong>Especialización técnica</strong>Mantenimiento industrial, electromecánica y automatización.</div>
-   <div class="stage"><strong>Proyección</strong>Auxiliar de mantenimiento industrial, técnico de mantenimiento o especialista.</div>
+   <div class="stage"><strong>Proyección profesional</strong>Auxiliar de mantenimiento industrial, técnico de mantenimiento o especialista.</div>
   </article>
 
   <article class="profile">
@@ -161,60 +153,41 @@ footer{background:#292d3c;color:white;text-align:center;padding:25px}
    <div class="stage"><strong>4.º a 6.º grado</strong>Exploración de plantas, suelo, agua, alimentación y experimentación.</div>
    <div class="stage"><strong>Bachillerato: 1.º a 3.º</strong>Producción agrícola, riego, maquinaria y tecnología aplicada.</div>
    <div class="stage"><strong>Especialización técnica</strong>Producción agrícola, agroindustria o sistemas de riego.</div>
-   <div class="stage"><strong>Proyección</strong>Auxiliar agrícola, técnico agroindustrial o emprendimiento.</div>
+   <div class="stage"><strong>Proyección profesional</strong>Auxiliar agrícola, técnico agroindustrial o emprendimiento.</div>
   </article>
  </div>
- <p class="note">Estos son ejemplos ilustrativos. Las actividades de primaria son de exploración educativa, no experiencias laborales. Las especialidades, prácticas y certificaciones deberán validarse de acuerdo con los requisitos de cada ocupación.</p>
+ <p class="note">Estos son ejemplos ilustrativos. Las actividades de primaria son de exploración educativa, no experiencias laborales. Las especialidades, prácticas y certificaciones deben validarse de acuerdo con los requisitos de cada ocupación.</p>
 </section>
 
 <section id="comites">
- <h2>Comités regionales y sectoriales: conectando la educación con la industria</h2>
- <p class="intro">
- Los comités son el mecanismo de articulación entre el sistema educativo y los sectores productivos. Se organizan considerando las características económicas de cada estado y las necesidades de sus industrias y especialidades.
- </p>
+ <h2>Comités regionales y sectoriales</h2>
+ <p class="intro">Los comités son el mecanismo de articulación entre el sistema educativo y los sectores productivos. Se organizan considerando las características económicas de cada estado y las necesidades de sus industrias y especialidades.</p>
 
- <div class="committee-flow">
-  <div class="flow-card">
-   <b>1. Identificar necesidades</b>
-   Analizar las actividades productivas de la región, las ocupaciones y las competencias que demanda la industria.
-  </div>
-  <div class="flow-card">
-   <b>2. Convocar a los sectores</b>
-   Identificar empresas, gremios, profesionales, técnicos, instituciones y posibles aliados.
-  </div>
-  <div class="flow-card">
-   <b>3. Articular acuerdos</b>
-   Establecer relaciones entre escuelas, especialistas y organizaciones productivas.
-  </div>
-  <div class="flow-card">
-   <b>4. Activar oportunidades</b>
-   Promover visitas, mentorías, proyectos, prácticas supervisadas, formación docente y certificaciones.
-  </div>
+ <div class="flow">
+  <div class="flow-card"><b>1. Identificar necesidades</b>Analizar las actividades productivas de la región, las ocupaciones y las competencias que demanda la industria.</div>
+  <div class="flow-card"><b>2. Convocar a los sectores</b>Identificar empresas, gremios, profesionales, técnicos, instituciones y posibles aliados.</div>
+  <div class="flow-card"><b>3. Articular acuerdos</b>Establecer relaciones entre escuelas, especialistas y organizaciones productivas.</div>
+  <div class="flow-card"><b>4. Activar oportunidades</b>Promover visitas, mentorías, proyectos, prácticas supervisadas, formación docente y certificaciones.</div>
  </div>
 
  <div class="callout">
-  <h3>Las alianzas regionales son resultado del trabajo de los comités</h3>
-  <p>Los comités regionales y sectoriales identifican y desarrollan las alianzas necesarias para conectar las escuelas con su entorno productivo. Las alianzas no constituyen una estructura separada: son el resultado concreto de la coordinación, el diálogo y los acuerdos promovidos por los comités.</p>
+  <h3>Las alianzas regionales son una consecuencia del trabajo de los comités</h3>
+  <p>Los comités regionales y sectoriales identifican las necesidades productivas, localizan empresas y profesionales, establecen contactos y promueven acuerdos de colaboración con las instituciones educativas. Las alianzas son el resultado concreto de esa articulación, no una estructura independiente.</p>
+  <p>Estos acuerdos pueden traducirse en visitas educativas, mentorías, proyectos, prácticas supervisadas, formación de docentes, acceso a equipos y oportunidades de certificación.</p>
  </div>
 
- <div class="alliance-panel" style="margin-top:22px">
+ <div class="alliance-card" style="margin-top:22px">
   <h3>Explorador de alianzas regionales</h3>
   <p>Ejemplo: una escuela en Barquisimeto puede identificar qué organizaciones y profesionales de su entorno podrían colaborar con sus programas técnicos.</p>
 
   <div class="form-grid">
    <div>
     <label for="state">Estado</label>
-    <select id="state">
-     <option>Lara</option><option>Zulia</option><option>Bolívar</option>
-     <option>Portuguesa</option><option>Guárico</option><option>Sucre</option>
-     <option>Nueva Esparta</option>
-    </select>
+    <select id="state"></select>
    </div>
    <div>
     <label for="city">Ciudad</label>
-    <select id="city">
-     <option>Barquisimeto</option><option>Cabudare</option><option>Carora</option>
-    </select>
+    <select id="city"></select>
    </div>
    <div>
     <label for="sector">Sector productivo</label>
@@ -229,10 +202,10 @@ footer{background:#292d3c;color:white;text-align:center;padding:25px}
    </div>
   </div>
 
-  <button class="primary" id="explore">Explorar posibles alianzas</button>
+  <button id="explore">Explorar posibles alianzas</button>
   <div class="results" id="results" aria-live="polite">
    <h3>Barquisimeto, estado Lara</h3>
-   <p>Selecciona un sector para ver ejemplos de posibles aliados y actividades que un comité podría promover.</p>
+   <p>Selecciona un sector para explorar posibles aliados y actividades que el comité podría promover.</p>
   </div>
   <p class="note">Los resultados son ejemplos de tipos de organizaciones que se pueden investigar. No representan empresas verificadas ni acuerdos existentes.</p>
  </div>
@@ -247,31 +220,31 @@ footer{background:#292d3c;color:white;text-align:center;padding:25px}
 
 <script>
 const groups=[
- {id:"community",name:"Cuidar de las comunidades",color:"#299AA6",desc:"Agrupa actividades orientadas al bienestar, el aprendizaje, la salud y los servicios que fortalecen a las personas y las comunidades.",industries:[
+ {name:"Cuidar de las comunidades",color:"#299AA6",desc:"Agrupa actividades orientadas al bienestar, el aprendizaje, la salud y los servicios que fortalecen a las personas y las comunidades.",industries:[
   {name:"Educación",careers:["Educación infantil","Enseñanza y formación","Administración educativa","Apoyo al estudiante"]},
   {name:"Salud y servicios humanos",careers:["Asistencia sanitaria","Servicios comunitarios","Salud física","Apoyo y cuidado personal"]},
   {name:"Servicios públicos y seguridad",careers:["Respuesta a emergencias","Servicios públicos","Seguridad y protección","Sistemas judiciales"]}
  ]},
- {id:"building",name:"Construcción y transformación",color:"#DF7844",desc:"Reúne sectores que diseñan, construyen, fabrican, mantienen y transforman productos e infraestructuras.",industries:[
+ {name:"Construcción y transformación",color:"#DF7844",desc:"Reúne sectores que diseñan, construyen, fabrican, mantienen y transforman productos e infraestructuras.",industries:[
   {name:"Fabricación avanzada",careers:["Ingeniería","Maquinaria industrial","Robótica","Producción y automatización","Control de calidad"]},
   {name:"Construcción",careers:["Electricidad residencial","Plomería e instalaciones sanitarias","Carpintería","Soldadura","Dibujo técnico","Ingeniería civil"]},
   {name:"Cadena de suministro y transporte",careers:["Logística","Almacenamiento","Transporte terrestre","Mantenimiento de flotas","Planificación de operaciones"]}
  ]},
- {id:"resources",name:"Cultivar recursos",color:"#83A95B",desc:"Agrupa actividades relacionadas con la producción de alimentos, el uso responsable de recursos y la sostenibilidad.",industries:[
+ {name:"Cultivar recursos",color:"#83A95B",desc:"Agrupa actividades relacionadas con la producción de alimentos, el uso responsable de recursos y la sostenibilidad.",industries:[
   {name:"Agricultura",careers:["Producción agrícola","Agroindustria","Tecnología agrícola","Sistemas de riego","Mecánica agrícola"]},
   {name:"Energía y recursos naturales",careers:["Electricidad y energía","Energías renovables","Gestión ambiental","Tecnología minera","Servicios de agua"]}
  ]},
- {id:"create",name:"Crear y experimentar",color:"#C65B91",desc:"Reúne campos que combinan creatividad, diseño, comunicación, producción cultural e innovación.",industries:[
+ {name:"Crear y experimentar",color:"#C65B91",desc:"Reúne campos que combinan creatividad, diseño, comunicación, producción cultural e innovación.",industries:[
   {name:"Artes, entretenimiento y diseño",careers:["Diseño gráfico","Diseño digital","Animación","Producción audiovisual","Artes escénicas"]},
   {name:"Hostelería, eventos y turismo",careers:["Gestión hotelera","Servicios culinarios","Organización de eventos","Turismo y recreación"]}
  ]},
- {id:"future",name:"Invertir en el futuro",color:"#D9A83F",desc:"Incluye las actividades que apoyan la administración, las finanzas, la planificación y el desarrollo económico.",industries:[
+ {name:"Invertir en el futuro",color:"#D9A83F",desc:"Incluye actividades que apoyan la administración, las finanzas, la planificación y el desarrollo económico.",industries:[
   {name:"Servicios financieros",careers:["Contabilidad","Banca y crédito","Seguros","Finanzas empresariales"]},
   {name:"Gestión empresarial y emprendimiento",careers:["Gestión de proyectos","Administración","Emprendimiento","Recursos humanos"]}
  ]},
- {id:"connect",name:"Conectar y desarrollar capacidades empresariales",color:"#9274B5",desc:"Conecta organizaciones, mercados, información y servicios que permiten que las actividades económicas funcionen y crezcan.",industries:[
+ {name:"Conectar y desarrollar capacidades empresariales",color:"#9274B5",desc:"Conecta organizaciones, mercados, información y servicios que permiten que las actividades económicas funcionen y crezcan.",industries:[
   {name:"Marketing y ventas",careers:["Marketing digital","Publicidad","Investigación de mercados","Ventas estratégicas"]},
-  {name:"Gestión y servicios empresariales",careers:["Gestión de información","Operaciones empresariales","Liderazgo","Regulación y cumplimiento"]}
+  {name:"Servicios empresariales",careers:["Gestión de información","Operaciones empresariales","Liderazgo","Regulación y cumplimiento"]}
  ]}
 ];
 
@@ -286,164 +259,236 @@ const transversal=[
  {name:"Pensamiento crítico y adaptabilidad",desc:"Resolución de problemas, creatividad, ética, flexibilidad y aprendizaje continuo."}
 ];
 
-let selectedGroup=0,selectedIndustry=0,selectedCareer=0,selectedTransversal=0;
+let groupIndex=0,industryIndex=0,careerIndex=0,transversalIndex=0;
 const svg=document.getElementById("wheel");
 const NS="http://www.w3.org/2000/svg";
 const cx=350,cy=350;
-function polar(r,a){
- const rad=(a-90)*Math.PI/180;
- return {x:cx+r*Math.cos(rad),y:cy+r*Math.sin(rad)};
+
+function polar(radius,angle){
+ const rad=(angle-90)*Math.PI/180;
+ return {x:cx+radius*Math.cos(rad),y:cy+radius*Math.sin(rad)};
 }
-function arcPath(r1,r2,a1,a2){
- const p1=polar(r2,a1),p2=polar(r2,a2),p3=polar(r1,a2),p4=polar(r1,a1);
- const large=(a2-a1)>180?1:0;
- return `M ${p1.x} ${p1.y} A ${r2} ${r2} 0 ${large} 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A ${r1} ${r1} 0 ${large} 0 ${p4.x} ${p4.y} Z`;
+function arcPath(inner,outer,start,end){
+ const a=polar(outer,start),b=polar(outer,end);
+ const c=polar(inner,end),d=polar(inner,start);
+ const large=end-start>180?1:0;
+ return `M ${a.x} ${a.y} A ${outer} ${outer} 0 ${large} 1 ${b.x} ${b.y} L ${c.x} ${c.y} A ${inner} ${inner} 0 ${large} 0 ${d.x} ${d.y} Z`;
 }
-function addText(x,y,text,cls="wheel-label"){
- const el=document.createElementNS(NS,"text");
- el.setAttribute("x",x);el.setAttribute("y",y);el.setAttribute("class",cls);
- el.textContent=text;svg.appendChild(el);
+function addLabel(x,y,label){
+ const text=document.createElementNS(NS,"text");
+ text.setAttribute("x",x);
+ text.setAttribute("y",y);
+ text.setAttribute("class","wheel-label");
+ text.textContent=label;
+ svg.appendChild(text);
 }
-function splitLabel(name,max=17){
- const words=name.split(" ");let lines=[],line="";
- words.forEach(w=>{
-  if((line+" "+w).trim().length>max){lines.push(line);line=w}
-  else line=(line+" "+w).trim();
- });
- if(line)lines.push(line);
- return lines.slice(0,3);
-}
-function drawRing(items,r1,r2,colors,onSelect,selected,maxChars=17){
- const gap=1.2,step=360/items.length;
- items.forEach((item,i)=>{
-  const a1=i*step+gap/2,a2=(i+1)*step-gap/2,mid=(a1+a2)/2;
+function drawRing(items,inner,outer,colorFn,onClick,selected){
+ const gap=1.2;
+ const step=360/items.length;
+ items.forEach((item,index)=>{
+  const start=index*step+gap/2;
+  const end=(index+1)*step-gap/2;
+  const middle=(start+end)/2;
   const path=document.createElementNS(NS,"path");
-  path.setAttribute("d",arcPath(r1,r2,a1,a2));
-  path.setAttribute("fill",item.color||colors[i%colors.length]);
-  path.setAttribute("class","segment"+(i===selected?" selected":""));
-  path.addEventListener("click",()=>onSelect(i));
+  path.setAttribute("d",arcPath(inner,outer,start,end));
+  path.setAttribute("fill",colorFn(item,index));
+  path.setAttribute("class","segment"+(index===selected?" selected":""));
+  path.setAttribute("aria-label",item.name);
+  path.addEventListener("click",()=>onClick(index));
   svg.appendChild(path);
-  const radius=(r1+r2)/2;
-  const p=polar(radius,mid);
-  const lines=splitLabel(item.name,maxChars);
-  const startY=p.y-((lines.length-1)*6);
-  lines.forEach((line,j)=>addText(p.x,startY+j*12,line,"wheel-label"));
+  const p=polar((inner+outer)/2,middle);
+  addLabel(p.x,p.y+3,shortName(item.name));
  });
+}
+function shortName(name){
+ const replacements={
+ "Cuidar de las comunidades":"Comunidades",
+ "Construcción y transformación":"Construcción",
+ "Cultivar recursos":"Recursos",
+ "Crear y experimentar":"Crear",
+ "Invertir en el futuro":"Futuro",
+ "Conectar y desarrollar capacidades empresariales":"Conectar",
+ "Salud y servicios humanos":"Salud y servicios",
+ "Servicios públicos y seguridad":"Servicios públicos",
+ "Artes, entretenimiento y diseño":"Artes y diseño",
+ "Hostelería, eventos y turismo":"Turismo",
+ "Cadena de suministro y transporte":"Logística",
+ "Pensamiento crítico y adaptabilidad":"Pensamiento crítico",
+ "Inteligencia artificial y datos":"IA y datos",
+ "Plomería e instalaciones sanitarias":"Plomería"
+ };
+ return replacements[name]||name;
 }
 function drawWheel(){
  svg.innerHTML="";
- // Ring 4: transversal competencies, surrounding all pathways
- drawRing(transversal,278,329,["#6574A7","#7488B7","#5D9BA2","#9A7BB3"],i=>{
-  selectedTransversal=i;showTransversal(i);drawWheel();
- },selectedTransversal,19);
- // Ring 3: careers, selected industry
- const industry=groups[selectedGroup].industries[selectedIndustry];
- const careers=industry.careers.map(name=>({name,color:groups[selectedGroup].color}));
- drawRing(careers,211,274,[groups[selectedGroup].color],i=>{
-  selectedCareer=i;showCareer(i);drawWheel();
- },selectedCareer,16);
- // Ring 2: industries, selected group
- const industries=groups[selectedGroup].industries;
-drawRing(industries.map(x=>({name:x.name,color:groups[selectedGroup].color})),139,207,[groups[selectedGroup].color],i=>{
- selectedIndustry=i;selectedCareer=0;showIndustry(i);drawWheel();
- },selectedIndustry,17);
- // Ring 1: six strategic groupings
- drawRing(groups,76,135,groups.map(x=>x.color),i=>{
-  selectedGroup=i;selectedIndustry=0;selectedCareer=0;showGroup(i);drawWheel();
- },selectedGroup,15);
- // Center
+
+ // Anillo exterior: competencias transversales.
+ drawRing(transversal,292,340,(item,i)=>["#50699F","#6680B4","#438C94","#9877AE","#527C9E","#7E9E69","#B07C58","#687D9C"][i],
+  i=>{transversalIndex=i;showTransversal(i);drawWheel()},transversalIndex);
+
+ // Tercer anillo: carreras de la industria seleccionada.
+ const industries=groups[groupIndex].industries;
+ const careers=industries[industryIndex].careers.map(name=>({name}));
+ drawRing(careers,220,288,()=>groups[groupIndex].color,
+  i=>{careerIndex=i;showCareer(i);drawWheel()},careerIndex);
+
+ // Segundo anillo: industrias de la agrupación seleccionada.
+ drawRing(industries.map(x=>({name:x.name})),148,216,
+  ()=>groups[groupIndex].color,
+  i=>{industryIndex=i;careerIndex=0;showIndustry(i);drawWheel()},industryIndex);
+
+ // Primer anillo: agrupaciones estratégicas.
+ drawRing(groups,76,144,item=>item.color,
+  i=>{groupIndex=i;industryIndex=0;careerIndex=0;showGroup(i);drawWheel()},groupIndex);
+
  const circle=document.createElementNS(NS,"circle");
- circle.setAttribute("cx",cx);circle.setAttribute("cy",cy);circle.setAttribute("r",70);circle.setAttribute("class","center");svg.appendChild(circle);
- addText(350,340,"EL ESTUDIANTE","center-title");
- addText(350,361,"Centro de la ETP","center-sub");
- addText(350,378,"Explorar · Formarse · Avanzar","center-sub");
+ circle.setAttribute("cx",cx);circle.setAttribute("cy",cy);
+ circle.setAttribute("r",69);circle.setAttribute("class","center-circle");
+ svg.appendChild(circle);
+ addCenterText(350,340,"EL ESTUDIANTE","center-title");
+ addCenterText(350,360,"Centro de la ETP","center-small");
+ addCenterText(350,378,"Explorar · Formarse · Avanzar","center-small");
 }
-function renderDetail(tag,title,question,description,items,extra=""){
- document.getElementById("detail").innerHTML=`
- <span class="tag">${tag}</span><h3>${title}</h3>
- <p class="question">${question}</p><p>${description}</p>
- <ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul>${extra}`;
+function addCenterText(x,y,value,cls){
+ const t=document.createElementNS(NS,"text");
+ t.setAttribute("x",x);t.setAttribute("y",y);
+ t.setAttribute("class",cls);t.textContent=value;svg.appendChild(t);
 }
 function showGroup(i){
  const g=groups[i];
- renderDetail("ANILLO 1 · AGRUPACIÓN ESTRATÉGICA",g.name,"¿Qué gran propósito conecta estas actividades?",g.desc,g.industries.map(x=>x.name),
- `<div class="selection-path">Selecciona una industria en el segundo anillo para explorar sus carreras y especialidades.</div>`);
+ render("ANILLO 1 · AGRUPACIÓN ESTRATÉGICA",g.name,
+ "¿Qué gran propósito conecta estas actividades?",
+ g.desc,g.industries.map(x=>x.name),
+ "Selecciona una industria en el segundo anillo para explorar sus carreras.");
 }
 function showIndustry(i){
- const g=groups[selectedGroup],ind=g.industries[i];
- renderDetail("ANILLO 2 · INDUSTRIA O SECTOR",ind.name,"¿Qué actividades productivas forman parte de este sector?",`Esta industria se conecta con la agrupación estratégica «${g.name}». Sus carreras y especialidades permiten desarrollar competencias para responder a necesidades concretas del sector.`,ind.careers,
- `<div class="selection-path">Selecciona una carrera en el tercer anillo para ver su orientación profesional.</div>`);
+ const g=groups[groupIndex],ind=g.industries[i];
+ render("ANILLO 2 · INDUSTRIA O SECTOR",ind.name,
+ "¿Qué actividades productivas forman parte de este sector?",
+ `Esta industria se conecta con la agrupación «${g.name}». Sus carreras permiten desarrollar competencias para responder a las necesidades del sector.`,
+ ind.careers,"Selecciona una carrera en el tercer anillo para explorar su ruta.");
 }
 function showCareer(i){
- const g=groups[selectedGroup],ind=g.industries[selectedIndustry],career=ind.careers[i];
- renderDetail("ANILLO 3 · CARRERA U OCUPACIÓN",career,"¿Qué necesito aprender para prepararme?",`Esta ruta se ubica en el sector «${ind.name}», dentro de la agrupación «${g.name}». La formación puede integrar fundamentos, talleres, proyectos, prácticas supervisadas y demostración de competencias.`,["Competencias técnicas propias de la ocupación","Conocimientos científicos y matemáticos aplicados","Uso seguro de herramientas, equipos y materiales","Resolución de problemas y trabajo en equipo","Portafolio de proyectos y evidencias","Formación y certificación según los requisitos de la especialidad"],
- `<div class="selection-path">Las competencias transversales del anillo exterior también se aplican a esta carrera.</div>`);
+ const g=groups[groupIndex],ind=g.industries[industryIndex];
+ const career=ind.careers[i];
+ render("ANILLO 3 · CARRERA U OCUPACIÓN",career,
+ "¿Qué necesito aprender para prepararme?",
+ `Esta ruta se ubica en el sector «${ind.name}», dentro de la agrupación «${g.name}».`,
+ ["Competencias técnicas de la ocupación","Conocimientos científicos y matemáticos aplicados","Uso seguro de herramientas y equipos","Resolución de problemas y trabajo en equipo","Portafolio de proyectos y evidencias","Formación y certificación según los requisitos de la especialidad"],
+ "Las competencias transversales del anillo exterior también se aplican a esta carrera.");
 }
 function showTransversal(i){
  const t=transversal[i];
- renderDetail("ANILLO 4 · COMPETENCIAS TRANSVERSALES",t.name,"¿Cómo fortalece esta competencia todas las carreras?",t.desc,["Se integra en actividades de primaria y bachillerato","Se aplica a distintas industrias y ocupaciones","Se desarrolla mediante proyectos y experiencias prácticas","Se demuestra con evidencias en el portafolio"],
- `<div class="selection-path">Esta competencia no pertenece a una sola industria: acompaña todas las rutas de formación de la ETP.</div>`);
+ render("ANILLO 4 · COMPETENCIAS TRANSVERSALES",t.name,
+ "¿Cómo fortalece esta competencia todas las carreras?",
+ t.desc,["Se integra en actividades de primaria y bachillerato","Se aplica a distintas industrias y ocupaciones","Se desarrolla mediante proyectos y experiencias prácticas","Se demuestra con evidencias en el portafolio"],
+ "Esta competencia no pertenece a una sola industria: acompaña todas las rutas de formación de la ETP.");
+}
+function render(tag,title,question,description,items,extra){
+ document.getElementById("detail").innerHTML=`
+ <span class="tag">${tag}</span>
+ <h3>${title}</h3>
+ <p class="question">${question}</p>
+ <p>${description}</p>
+ <ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <div class="path">${extra}</div>
+ <div class="action-buttons">
+ <button class="light" onclick="showGroup(groupIndex);drawWheel()">Ver agrupación</button>
+ <button class="light" onclick="showTransversal(transversalIndex);drawWheel()">Ver competencias transversales</button>
+ </div>`;
 }
 drawWheel();
 showGroup(0);
 
-// Selector de ciudades: ejemplos de ubicaciones venezolanas
-const cities={
+// Estados y ciudades: la lista de ciudades se reconstruye en cada cambio.
+const locations={
  "Lara":["Barquisimeto","Cabudare","Carora"],
  "Zulia":["Maracaibo","Cabimas","Ciudad Ojeda"],
  "Bolívar":["Ciudad Guayana","Ciudad Bolívar","Upata"],
  "Portuguesa":["Guanare","Acarigua","Araure"],
  "Guárico":["San Juan de los Morros","Calabozo","Valle de la Pascua"],
  "Sucre":["Cumaná","Carúpano","Güiria"],
- "Nueva Esparta":["La Asunción","Porlamar","Pampatar"]
+ "Nueva Esparta":["La Asunción","Porlamar","Pampatar"],
+ "Carabobo":["Valencia","Puerto Cabello","Guacara"],
+ "Miranda":["Los Teques","Guarenas","Charallave"],
+ "Distrito Capital":["Caracas"],
+ "Anzoátegui":["Barcelona","Puerto La Cruz","El Tigre"],
+ "Táchira":["San Cristóbal","Rubio","Táriba"],
+ "Mérida":["Mérida","El Vigía","Ejido"],
+ "Aragua":["Maracay","Turmero","La Victoria"],
+ "Falcón":["Coro","Punto Fijo","Tucacas"],
+ "Yaracuy":["San Felipe","Chivacoa","Yaritagua"],
+ "Monagas":["Maturín","Punta de Mata","Caripe"],
+ "Apure":["San Fernando de Apure","Guasdualito"],
+ "Barinas":["Barinas","Socopó"],
+ "Cojedes":["San Carlos","Tinaquillo"],
+ "Delta Amacuro":["Tucupita"],
+ "La Guaira":["La Guaira","Catia La Mar"],
+ "Amazonas":["Puerto Ayacucho"],
+ "Trujillo":["Trujillo","Valera","Boconó"],
+ "Dependencias Federales":["Los Roques"]
 };
-document.getElementById("state").addEventListener("change",e=>{
- const city=document.getElementById("city");
- city.innerHTML=cities[e.target.value].map(c=>`<option>${c}</option>`).join("");
+const stateSelect=document.getElementById("state");
+const citySelect=document.getElementById("city");
+Object.keys(locations).forEach(name=>{
+ const option=document.createElement("option");
+ option.value=name;option.textContent=name;stateSelect.appendChild(option);
 });
-const allianceData={
+function updateCities(){
+ const state=stateSelect.value;
+ citySelect.innerHTML="";
+ (locations[state]||[]).forEach(name=>{
+  const option=document.createElement("option");
+  option.value=name;option.textContent=name;citySelect.appendChild(option);
+ });
+}
+stateSelect.addEventListener("change",updateCities);
+stateSelect.value="Lara";
+updateCities();
+
+const alliance={
  construccion:{
   name:"Construcción e instalaciones",
   partners:["Empresas constructoras y contratistas","Profesionales de arquitectura e ingeniería","Electricistas y plomeros con experiencia y credenciales verificables","Distribuidores de materiales y herramientas","Instituciones de formación técnica"],
-  actions:["Charlas sobre oficios y seguridad","Visitas educativas a obras, con autorización y medidas de protección","Demostraciones y talleres supervisados","Proyectos escolares de planos, mediciones y diseño"]
+  activities:["Charlas sobre oficios y seguridad","Visitas educativas a obras con autorización y medidas de protección","Demostraciones y talleres supervisados","Proyectos escolares de planos, mediciones y diseño"]
  },
  electricidad:{
   name:"Electricidad y energía",
   partners:["Empresas de instalaciones eléctricas","Técnicos electricistas y especialistas en energía","Proveedores de equipos y materiales eléctricos","Empresas de servicios eléctricos","Instituciones de formación técnica"],
-  actions:["Talleres de circuitos de baja tensión","Charlas de seguridad eléctrica","Proyectos de eficiencia energética","Mentorías y demostraciones profesionales"]
+  activities:["Talleres de circuitos de baja tensión","Charlas de seguridad eléctrica","Proyectos de eficiencia energética","Mentorías y demostraciones profesionales"]
  },
  industria:{
   name:"Manufactura y mantenimiento industrial",
   partners:["Empresas manufactureras","Talleres industriales y de mantenimiento","Ingenieros y técnicos electromecánicos","Empresas de automatización y robótica","Cámaras y asociaciones empresariales"],
-  actions:["Visitas técnicas","Proyectos de automatización y mantenimiento","Mentorías con técnicos e ingenieros","Prácticas supervisadas según edad y normativa"]
+  activities:["Visitas técnicas","Proyectos de automatización y mantenimiento","Mentorías con técnicos e ingenieros","Prácticas supervisadas según edad y normativa"]
  },
  agro:{
   name:"Agricultura y agroindustria",
   partners:["Productores agrícolas y asociaciones","Empresas agroindustriales","Técnicos agrícolas y especialistas en riego","Centros de investigación y formación agrícola","Cooperativas y organizaciones productivas"],
-  actions:["Visitas a unidades de producción","Proyectos de cultivo, agua y riego","Demostraciones de maquinaria y tecnología agrícola","Proyectos de procesamiento y calidad de alimentos"]
+  activities:["Visitas a unidades de producción","Proyectos de cultivo, agua y riego","Demostraciones de maquinaria y tecnología agrícola","Proyectos de procesamiento y calidad de alimentos"]
  },
  tecnologia:{
   name:"Tecnología y telecomunicaciones",
   partners:["Empresas de tecnología y telecomunicaciones","Profesionales de informática, redes y software","Centros de formación tecnológica","Emprendedores y desarrolladores","Instituciones de educación superior"],
-  actions:["Mentorías profesionales","Talleres de programación y redes","Proyectos de robótica e inteligencia artificial","Charlas sobre ciberseguridad y tecnología"]
+  activities:["Mentorías profesionales","Talleres de programación y redes","Proyectos de robótica e inteligencia artificial","Charlas sobre ciberseguridad y tecnología"]
  },
  logistica:{
   name:"Logística y transporte",
   partners:["Empresas de transporte y distribución","Operadores logísticos y almacenes","Profesionales de logística","Empresas de mantenimiento de flotas","Asociaciones del sector"],
-  actions:["Visitas educativas a centros logísticos","Proyectos de inventario y almacenamiento","Charlas sobre planificación y distribución","Demostraciones de mantenimiento"]
+  activities:["Visitas educativas a centros logísticos","Proyectos de inventario y almacenamiento","Charlas sobre planificación y distribución","Demostraciones de mantenimiento"]
  }
 };
 document.getElementById("explore").addEventListener("click",()=>{
- const state=document.getElementById("state").value;
- const city=document.getElementById("city").value;
- const data=allianceData[document.getElementById("sector").value];
+ const state=stateSelect.value;
+ const city=citySelect.value;
+ const data=alliance[document.getElementById("sector").value];
  document.getElementById("results").innerHTML=`
  <h3>${city}, estado ${state}</h3>
  <h4>Sector: ${data.name}</h4>
  <p><strong>Posibles aliados que el comité regional o sectorial puede identificar y contactar:</strong></p>
  <ul>${data.partners.map(x=>`<li>${x}</li>`).join("")}</ul>
- <p><strong>Alianzas y actividades que se pueden promover:</strong></p>
- <ul>${data.actions.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <p><strong>Actividades que se pueden promover mediante alianzas:</strong></p>
+ <ul>${data.activities.map(x=>`<li>${x}</li>`).join("")}</ul>
  <div class="callout"><strong>¿Cómo se activa esta alianza?</strong><br>
  El comité correspondiente identifica las organizaciones, establece el contacto, presenta las necesidades de la escuela y promueve un acuerdo de colaboración. La escuela y el aliado definen las actividades, responsabilidades, supervisión y seguimiento.</div>
  <p class="note">Ejemplo orientativo. Se deben verificar las organizaciones disponibles en la localidad y confirmar su disposición a colaborar. No se afirma que existan acuerdos vigentes.</p>`;
