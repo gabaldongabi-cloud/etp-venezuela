@@ -1,100 +1,127 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ETP Venezuela | Interactive Learning Wheel</title>
+<title>ETP Venezuela | Educación Técnica Profesional</title>
 <style>
-:root {
-  --blue:#24549B;
-  --yellow:#F2C532;
-  --red:#C93646;
-  --green:#37865A;
-  --ink:#24334A;
-  --light:#F4F7FC;
+:root{
+  --navy:#334799;
+  --purple:#9274B5;
+  --pink:#C65B91;
+  --gold:#D9A83F;
+  --teal:#299AA6;
+  --green:#83A95B;
+  --orange:#DF7844;
+  --ink:#292B35;
+  --muted:#666B78;
+  --paper:#F7F8FB;
 }
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
-  font-family:Arial, sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
   color:var(--ink);
-  background:var(--light);
+  background:var(--paper);
+  line-height:1.55;
 }
-header {
-  background:linear-gradient(120deg,#183D78,#2865AE);
+header{
+  background:var(--navy);
   color:white;
-  padding:45px 20px;
+  padding:38px 20px;
   text-align:center;
 }
-header h1 {font-size:clamp(30px,5vw,48px);margin:0 0 12px}
-header p {max-width:720px;margin:auto;line-height:1.6}
-main {max-width:1100px;margin:auto;padding:30px 18px}
-h2 {color:var(--blue)}
-.intro {text-align:center;margin-bottom:30px}
-.profile {
-  background:white;
-  padding:20px;
-  border-radius:16px;
-  margin-bottom:25px;
-  box-shadow:0 3px 14px #1b3d7010;
+header h1{margin:0;font-size:clamp(27px,4vw,42px)}
+header p{max-width:780px;margin:12px auto 0;color:#eef0ff}
+nav{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;padding:15px;background:white;
+  position:sticky;top:0;z-index:5;
+  box-shadow:0 2px 8px #00000010;
 }
-select {
-  width:100%;max-width:440px;
-  padding:12px;border:1px solid #ccd5e3;
-  border-radius:9px;font-size:16px;
+nav a{
+  color:var(--navy);text-decoration:none;
+  font-weight:bold;padding:8px 12px;border-radius:8px;
 }
-.layout {
-  display:grid;
-  grid-template-columns: minmax(280px,1fr) minmax(280px,1fr);
-  gap:28px;align-items:center;
+nav a:hover{background:#eef0fa}
+main{max-width:1200px;margin:auto;padding:30px 18px}
+section{margin:0 0 55px;scroll-margin-top:90px}
+h2{color:var(--navy);font-size:28px;margin-bottom:8px}
+.intro{color:var(--muted);max-width:850px}
+.wheel-layout{
+  display:grid;grid-template-columns:minmax(300px,1.1fr) minmax(280px,.9fr);
+  gap:25px;align-items:center;margin-top:24px;
 }
-.wheel {
-  width:100%;max-width:460px;
-  margin:auto;position:relative;
+.wheel-card,.detail-card,.profile-card,.alliance-card{
+  background:white;border-radius:18px;padding:22px;
+  box-shadow:0 5px 22px #26345b12;
 }
-.wheel svg {width:100%;height:auto;display:block}
-.segment {cursor:pointer;stroke:white;stroke-width:4;transition:opacity .2s}
-.segment:hover {opacity:.82}
-.segment:focus {outline:none;stroke:#172E50;stroke-width:7}
-.wheel-label {font-size:15px;font-weight:bold;fill:white;pointer-events:none}
-.center-circle {fill:white;stroke:#dce4ef;stroke-width:3}
-.center-title {font-size:18px;font-weight:bold;fill:var(--blue)}
-.center-sub {font-size:10px;fill:#53657E}
-.panel {
-  background:white;padding:25px;border-radius:18px;
-  box-shadow:0 4px 18px #1b3d7012;min-height:350px;
+.wheel-wrap{width:100%;max-width:570px;margin:auto}
+svg{width:100%;height:auto;display:block}
+.ring{
+  fill:none;stroke-width:37;cursor:pointer;
+  transition:opacity .2s,stroke-width .2s;
+  stroke-linecap:butt;
 }
-.panel h2 {margin-top:8px}
-.panel p {line-height:1.6}
-.panel ul {padding-left:22px;line-height:1.9}
-.tag {
-  display:inline-block;background:#eaf1fc;color:var(--blue);
-  border-radius:30px;padding:7px 12px;font-size:12px;font-weight:bold;
+.ring:hover,.ring.active{stroke-width:43;opacity:1}
+.ring:not(.active){opacity:.82}
+.ring-label{
+  font-size:13px;font-weight:bold;fill:#fff;
+  text-anchor:middle;pointer-events:none;
 }
-.profile-result {
-  background:#f2f6fc;padding:15px;border-radius:12px;margin-top:18px;
+.center-circle{fill:#fff;stroke:#e4e6ed;stroke-width:2}
+.center-title{font-size:16px;font-weight:bold;fill:var(--navy);text-anchor:middle}
+.center-small{font-size:11px;fill:#626778;text-anchor:middle}
+.ring-hint{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+.detail-card{min-height:360px}
+.detail-card h3{font-size:23px;margin:5px 0 10px;color:var(--navy)}
+.detail-card ul{padding-left:22px}
+.detail-card li{margin:7px 0}
+.question{font-weight:bold;color:var(--navy);margin:12px 0}
+.tag{
+  display:inline-block;background:#eef0fa;color:var(--navy);
+  border-radius:20px;padding:5px 10px;margin:4px;font-size:12px;
 }
-.profile-result strong {color:var(--blue)}
-.steps {
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:12px;margin-top:30px;
+.ring-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.ring-tabs button,.primary-button{
+  border:0;border-radius:9px;padding:10px 13px;
+  background:var(--navy);color:white;cursor:pointer;font-weight:bold;
 }
-.step {
-  background:white;border-radius:12px;padding:17px;
-  border-top:5px solid var(--blue);
+.ring-tabs button{background:#e9ebf4;color:var(--navy)}
+.ring-tabs button.active{background:var(--navy);color:white}
+.profiles{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:22px
 }
-.step:nth-child(2){border-color:var(--yellow)}
-.step:nth-child(3){border-color:var(--green)}
-.step:nth-child(4){border-color:var(--red)}
-.step p {font-size:14px;line-height:1.5}
-footer {
-  text-align:center;background:#183D78;color:white;
-  padding:25px;margin-top:40px;line-height:1.6;
+.profile-card h3{color:var(--navy);margin-top:0}
+.profile-card .step{
+  border-left:4px solid var(--teal);padding:5px 0 5px 13px;margin:12px 0
 }
-@media(max-width:720px){
-  .layout{grid-template-columns:1fr}
+.profile-card .step strong{display:block;color:var(--navy)}
+.small-note{font-size:13px;color:var(--muted)}
+.selector-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0
+}
+label{display:block;font-weight:bold;color:var(--navy);margin-bottom:5px}
+select,input{
+  width:100%;padding:12px;border:1px solid #ccd1df;border-radius:9px;
+  background:white;font-size:15px;color:var(--ink)
+}
+.alliance-results{background:#f4f6fb;border-radius:13px;padding:18px;margin-top:18px}
+.alliance-results h3{color:var(--navy)}
+.alliance-results li{margin:8px 0}
+.steps{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px
+}
+.step-box{background:white;border-radius:12px;padding:15px;box-shadow:0 3px 12px #0000000a}
+.step-box b{color:var(--navy);display:block;margin-bottom:5px}
+footer{background:#292d3c;color:white;text-align:center;padding:25px}
+@media(max-width:760px){
+  .wheel-layout{grid-template-columns:1fr}
+  .profiles{grid-template-columns:1fr}
+  .selector-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
+  .detail-card{min-height:0}
 }
 @media(max-width:420px){.steps{grid-template-columns:1fr}}
 </style>
@@ -103,185 +130,287 @@ footer {
 
 <header>
   <h1>ETP – Educación Técnica Profesional</h1>
-  <p>A national pathway connecting student abilities, industries, technical careers and innovation in Venezuela.</p>
-  <p><strong>Venezuela Tierra de Gracia | Educación</strong></p>
+  <p>Una estructura nacional que conecta las aptitudes de los estudiantes con la formación, las carreras y las necesidades de los sectores productivos de Venezuela.</p>
 </header>
 
+<nav>
+  <a href="#rueda">La rueda ETP</a>
+  <a href="#trayectorias">Trayectorias</a>
+  <a href="#alianzas">Alianzas regionales</a>
+</nav>
+
 <main>
-  <section class="intro">
-    <h2>Explore the Four ETP Dimensions</h2>
-    <p>Select a dimension of the wheel to discover how education connects with a student's future.</p>
-  </section>
 
-  <section class="profile">
-    <h3>Start with a student</h3>
-    <p>Choose an example student profile:</p>
-    <select id="profile" onchange="updateProfile()">
-      <option value="robotics">Interested in robotics and technology</option>
-      <option value="agriculture">Interested in agriculture and nature</option>
-      <option value="health">Interested in health and helping people</option>
-      <option value="construction">Interested in construction and design</option>
-    </select>
-  </section>
+<section id="rueda">
+  <h2>La estructura de la ETP</h2>
+  <p class="intro">
+    Cuatro componentes estratégicos conectan al estudiante con sus oportunidades educativas y profesionales. Selecciona cada anillo para explorar su contenido.
+  </p>
 
-  <section class="layout">
-    <div class="wheel">
-      <svg viewBox="0 0 400 400" role="group" aria-label="Interactive ETP four-dimension wheel">
-        <path class="segment" tabindex="0" role="button" aria-label="Aptitudes and competencies" onclick="showDimension('aptitudes')" onkeydown="keySelect(event,'aptitudes')" fill="#24549B" d="M200 12 A188 188 0 0 0 12 200 L125 200 A75 75 0 0 1 200 125 Z"/>
-        <path class="segment" tabindex="0" role="button" aria-label="Industries and productive sectors" onclick="showDimension('industry')" onkeydown="keySelect(event,'industry')" fill="#37865A" d="M200 12 A188 188 0 0 1 388 200 L275 200 A75 75 0 0 0 200 125 Z"/>
-        <path class="segment" tabindex="0" role="button" aria-label="Careers and training pathways" onclick="showDimension('careers')" onkeydown="keySelect(event,'careers')" fill="#D99B25" d="M388 200 A188 188 0 0 1 200 388 L200 275 A75 75 0 0 0 275 200 Z"/>
-        <path class="segment" tabindex="0" role="button" aria-label="Technology AI and entrepreneurship" onclick="showDimension('technology')" onkeydown="keySelect(event,'technology')" fill="#C93646" d="M200 388 A188 188 0 0 1 12 200 L125 200 A75 75 0 0 0 200 275 Z"/>
+  <div class="wheel-layout">
+    <div class="wheel-card">
+      <div class="wheel-wrap">
+        <svg viewBox="0 0 500 500" role="img" aria-label="Rueda interactiva de cuatro anillos de la ETP">
+          <circle cx="250" cy="250" r="218" stroke="#e9eaf0" stroke-width="38" fill="none"/>
+          <circle class="ring" data-ring="4" cx="250" cy="250" r="218" stroke="#83A95B"
+            stroke-dasharray="1368 1368" transform="rotate(-90 250 250)"/>
+          <circle class="ring" data-ring="3" cx="250" cy="250" r="174" stroke="#299AA6"
+            stroke-dasharray="1093 1093" transform="rotate(-90 250 250)"/>
+          <circle class="ring" data-ring="2" cx="250" cy="250" r="130" stroke="#D9A83F"
+            stroke-dasharray="817 817" transform="rotate(-90 250 250)"/>
+          <circle class="ring active" data-ring="1" cx="250" cy="250" r="86" stroke="#C65B91"
+            stroke-dasharray="540 540" transform="rotate(-90 250 250)"/>
 
-        <text class="wheel-label" x="100" y="105" text-anchor="middle">1. APTITUDES</text>
-        <text class="wheel-label" x="300" y="105" text-anchor="middle">2. INDUSTRY</text>
-        <text class="wheel-label" x="300" y="305" text-anchor="middle">3. CAREERS</text>
-        <text class="wheel-label" x="100" y="305" text-anchor="middle">4. TECHNOLOGY</text>
+          <circle class="center-circle" cx="250" cy="250" r="62"/>
+          <text class="center-title" x="250" y="242">EL</text>
+          <text class="center-title" x="250" y="263">ESTUDIANTE</text>
+          <text class="center-small" x="250" y="281">Centro de la ETP</text>
 
-        <circle class="center-circle" cx="200" cy="200" r="70"/>
-        <text class="center-title" x="200" y="194" text-anchor="middle">ETP</text>
-        <text class="center-sub" x="200" y="213" text-anchor="middle">VENEZUELA</text>
-      </svg>
-      <p style="text-align:center;color:#65758a;font-size:13px">Click any section of the wheel.</p>
+          <text class="ring-label" x="250" y="165">1 · APTITUDES</text>
+          <text class="ring-label" x="250" y="122">2 · INDUSTRIAS</text>
+          <text class="ring-label" x="250" y="78">3 · CARRERAS</text>
+          <text class="ring-label" x="250" y="34">4 · TRANSVERSALES</text>
+        </svg>
+      </div>
+      <p class="ring-hint">Haz clic sobre un anillo o utiliza los botones para explorar.</p>
+      <div class="ring-tabs">
+        <button class="active" data-select="1">1. Aptitudes</button>
+        <button data-select="2">2. Industrias</button>
+        <button data-select="3">3. Carreras</button>
+        <button data-select="4">4. Transversales</button>
+      </div>
     </div>
 
-    <div class="panel" aria-live="polite">
-      <span class="tag" id="tag">DIMENSION 1</span>
-      <h2 id="title">Aptitudes and Competencies</h2>
-      <h3 id="question">What can I do?</h3>
-      <p id="description">Discover the student's interests, talents and abilities.</p>
-      <ul id="items">
-        <li>Mathematics and reasoning</li>
-        <li>Creativity and design</li>
-        <li>Problem-solving</li>
-        <li>Communication and teamwork</li>
+    <div class="detail-card" id="ring-detail" aria-live="polite">
+      <span class="tag">COMPONENTE ESTRATÉGICO 1</span>
+      <h3>Aptitudes y competencias del estudiante</h3>
+      <p class="question">¿Qué puedo hacer y qué puedo aprender?</p>
+      <p>El estudiante es el punto de partida de la ETP. Se identifican sus intereses, capacidades, talentos y áreas de desarrollo para orientar su trayectoria educativa y profesional.</p>
+      <ul>
+        <li>Pensamiento lógico y matemático.</li>
+        <li>Comunicación y comprensión.</li>
+        <li>Creatividad e innovación.</li>
+        <li>Resolución de problemas.</li>
+        <li>Habilidades manuales y técnicas.</li>
+        <li>Pensamiento científico.</li>
+        <li>Liderazgo y trabajo en equipo.</li>
+        <li>Intereses vocacionales y capacidades digitales.</li>
       </ul>
-      <div class="profile-result">
-        <strong>Student connection</strong>
-        <p id="connection">This student enjoys robotics, mathematics, design and solving problems.</p>
-      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <h2>From student interests to professional opportunities</h2>
-    <div class="steps">
-      <div class="step">
-        <h3>Explore</h3>
-        <strong>Primary school</strong>
-        <p>Discover interests, abilities, professions and occupations.</p>
+<section id="trayectorias">
+  <h2>Explora una trayectoria profesional</h2>
+  <p class="intro">
+    La orientación comienza en 4.º grado de primaria. Los estudiantes exploran intereses y ocupaciones mediante proyectos y actividades apropiadas para su edad. Luego desarrollan competencias y pueden avanzar hacia una especialidad técnica.
+  </p>
+
+  <div class="profiles">
+    <div class="profile-card">
+      <h3>Electricidad residencial</h3>
+      <div class="step"><strong>4.º a 6.º grado</strong>Electricidad básica, circuitos sencillos, mediciones y seguridad.</div>
+      <div class="step"><strong>Bachillerato: 1.º a 3.º</strong>Herramientas, materiales, planos, fundamentos eléctricos y proyectos.</div>
+      <div class="step"><strong>Especialización técnica</strong>Instalaciones eléctricas residenciales y mantenimiento.</div>
+      <div class="step"><strong>Proyección profesional</strong>Auxiliar de electricista residencial, técnico electricista o emprendimiento, de acuerdo con la formación y certificación.</div>
+    </div>
+
+    <div class="profile-card">
+      <h3>Plomería e instalaciones sanitarias</h3>
+      <div class="step"><strong>4.º a 6.º grado</strong>Agua, tuberías, presión, mediciones y sistemas de distribución.</div>
+      <div class="step"><strong>Bachillerato: 1.º a 3.º</strong>Materiales, herramientas, planos, mantenimiento y seguridad.</div>
+      <div class="step"><strong>Especialización técnica</strong>Instalaciones sanitarias y sistemas hidráulicos.</div>
+      <div class="step"><strong>Proyección profesional</strong>Auxiliar de plomería, técnico en instalaciones o emprendimiento.</div>
+    </div>
+
+    <div class="profile-card">
+      <h3>Mantenimiento industrial</h3>
+      <div class="step"><strong>4.º a 6.º grado</strong>Máquinas, mecanismos, movimiento y resolución de problemas.</div>
+      <div class="step"><strong>Bachillerato: 1.º a 3.º</strong>Electricidad, mecánica, automatización, sensores y robótica.</div>
+      <div class="step"><strong>Especialización técnica</strong>Mantenimiento industrial, electromecánica o automatización.</div>
+      <div class="step"><strong>Proyección profesional</strong>Auxiliar de mantenimiento industrial, técnico de mantenimiento o especialista.</div>
+    </div>
+
+    <div class="profile-card">
+      <h3>Agricultura y agroindustria</h3>
+      <div class="step"><strong>4.º a 6.º grado</strong>Plantas, suelo, agua, alimentación y experimentos.</div>
+      <div class="step"><strong>Bachillerato: 1.º a 3.º</strong>Producción agrícola, riego, maquinaria y tecnología.</div>
+      <div class="step"><strong>Especialización técnica</strong>Producción agrícola, agroindustria o sistemas de riego.</div>
+      <div class="step"><strong>Proyección profesional</strong>Auxiliar agrícola, técnico agroindustrial o emprendedor.</div>
+    </div>
+  </div>
+  <p class="small-note">Estos son ejemplos ilustrativos de trayectorias. Las actividades de primaria son de exploración educativa, no experiencias laborales. Las especialidades y certificaciones deben definirse y validarse según los requisitos de cada ocupación.</p>
+</section>
+
+<section id="alianzas">
+  <h2>Conecta tu escuela con la industria</h2>
+  <p class="intro">
+    Las alianzas regionales permiten acercar la educación a las oportunidades productivas de cada estado. Selecciona una ubicación y un sector para explorar posibles tipos de aliados y oportunidades de colaboración.
+  </p>
+
+  <div class="alliance-card">
+    <h3>Explorador de alianzas regionales</h3>
+    <div class="selector-grid">
+      <div>
+        <label for="state">Estado</label>
+        <select id="state">
+          <option value="Lara">Lara</option>
+          <option value="Zulia">Zulia</option>
+          <option value="Bolívar">Bolívar</option>
+          <option value="Portuguesa">Portuguesa</option>
+          <option value="Guárico">Guárico</option>
+          <option value="Sucre">Sucre</option>
+          <option value="Nueva Esparta">Nueva Esparta</option>
+        </select>
       </div>
-      <div class="step">
-        <h3>Develop</h3>
-        <strong>Years 1–3</strong>
-        <p>Build academic, digital and professional competencies.</p>
+      <div>
+        <label for="city">Ciudad</label>
+        <select id="city">
+          <option>Barquisimeto</option>
+          <option>Cabudare</option>
+          <option>Carora</option>
+        </select>
       </div>
-      <div class="step">
-        <h3>Specialize</h3>
-        <strong>Years 4–5</strong>
-        <p>Technical training, practical projects and certifications.</p>
-      </div>
-      <div class="step">
-        <h3>Continue</h3>
-        <strong>Future pathways</strong>
-        <p>Technical higher education, university, employment or entrepreneurship.</p>
+      <div>
+        <label for="sector">Sector productivo</label>
+        <select id="sector">
+          <option value="manufactura">Manufactura e industria</option>
+          <option value="electricidad">Electricidad y energía</option>
+          <option value="construccion">Construcción e instalaciones</option>
+          <option value="agro">Agricultura y agroindustria</option>
+          <option value="logistica">Logística y transporte</option>
+          <option value="tecnologia">Tecnología y telecomunicaciones</option>
+        </select>
       </div>
     </div>
-  </section>
+
+    <button class="primary-button" id="explore">Explorar posibles alianzas</button>
+
+    <div class="alliance-results" id="alliance-results" aria-live="polite">
+      <h3>Barquisimeto, estado Lara</h3>
+      <p>Selecciona un sector y explora los tipos de organizaciones y profesionales que una escuela podría contactar.</p>
+    </div>
+  </div>
+
+  <h3 style="color:var(--navy);margin-top:30px">¿Cómo conseguir una alianza?</h3>
+  <div class="steps">
+    <div class="step-box"><b>1. Identificar</b>Conocer empresas, profesionales e instituciones del sector.</div>
+    <div class="step-box"><b>2. Contactar</b>Presentar la ETP y explicar las necesidades de la escuela.</div>
+    <div class="step-box"><b>3. Conectar</b>Definir qué puede aportar cada aliado y cómo participar.</div>
+    <div class="step-box"><b>4. Formalizar</b>Establecer acuerdos, responsabilidades y protección de estudiantes.</div>
+    <div class="step-box"><b>5. Activar</b>Organizar visitas, mentorías, proyectos, prácticas y certificaciones.</div>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  <strong>ETP – Educación Técnica Profesional</strong><br>
-  Connecting student potential with Venezuela's productive future.
+  <strong>ETP – Educación Técnica Profesional</strong>
+  <p>Conectando educación, competencias y desarrollo productivo en Venezuela.</p>
 </footer>
 
 <script>
-const profiles = {
-  robotics: {
-    aptitudes:"Mathematics, creativity, design and problem-solving.",
-    industry:"Manufacturing, automation, energy and technology.",
-    careers:"Electronics, mechatronics, robotics and automation.",
-    technology:"Programming, sensors, artificial intelligence and data analysis."
-  },
-  agriculture: {
-    aptitudes:"Biology, observation, practical skills and environmental awareness.",
-    industry:"Agriculture, livestock and agroindustry.",
-    careers:"Agricultural production, agritech and agroindustry.",
-    technology:"Sensors, smart irrigation, drones and data analysis."
-  },
-  health: {
-    aptitudes:"Empathy, communication, organization and attention to detail.",
-    industry:"Healthcare and human services.",
-    careers:"Healthcare assistance, health administration and clinical support.",
-    technology:"Digital records, medical equipment and applied AI."
-  },
-  construction: {
-    aptitudes:"Spatial thinking, precision, creativity and hands-on skills.",
-    industry:"Construction, maintenance and manufacturing.",
-    careers:"Electrical work, plumbing, technical drawing and construction.",
-    technology:"CAD design, 3D modeling, automation and digital tools."
-  }
+const ringInfo = {
+1:{
+ title:"Aptitudes y competencias del estudiante",
+ question:"¿Qué puedo hacer y qué puedo aprender?",
+ description:"El estudiante es el punto de partida de la ETP. Se identifican sus intereses, capacidades, talentos y áreas de desarrollo para orientar su trayectoria educativa y profesional.",
+ items:["Pensamiento lógico y matemático","Comunicación y comprensión","Creatividad e innovación","Resolución de problemas","Habilidades manuales y técnicas","Pensamiento científico","Liderazgo y trabajo en equipo","Intereses vocacionales","Capacidades digitales"]
+},
+2:{
+ title:"Industrias y sectores productivos",
+ question:"¿Dónde puedo aplicar mis capacidades?",
+ description:"La ETP conecta las capacidades de los estudiantes con las actividades económicas y productivas de Venezuela y las oportunidades de cada región.",
+ items:["Energía y recursos naturales: petróleo, gas, petroquímica y electricidad","Agricultura y agroindustria: producción, ganadería, pesca y alimentos","Minería y materiales: minería, metalurgia y transformación","Manufactura e industria: producción, automatización y mantenimiento","Construcción e infraestructura: obras civiles e instalaciones","Transporte y logística: transporte y almacenamiento","Tecnología y telecomunicaciones: informática, redes y software","Salud y servicios humanos","Educación, turismo y hospitalidad","Comercio, servicios financieros y administración"]
+},
+3:{
+ title:"Carreras y rutas de formación",
+ question:"¿Cómo me preparo para trabajar, continuar estudiando o emprender?",
+ description:"Las rutas de formación permiten avanzar desde la exploración vocacional hasta la especialización, la certificación de competencias y la educación superior.",
+ items:["Carreras técnicas y especialidades","Oficios y ocupaciones técnicas","Formación profesional","Escuelas técnicas","Bachilleratos con formación técnica","Educación superior: TSU y universidad","Certificaciones de competencias","Prácticas supervisadas y experiencias laborales","Portafolio de proyectos y evidencias","Formación continua y especialización"]
+},
+4:{
+ title:"Tecnología, innovación y competencias transversales",
+ question:"¿Qué capacidades necesito para desarrollarme en cualquier sector?",
+ description:"Este componente fortalece y conecta los demás anillos. La tecnología, la inteligencia artificial, el emprendimiento y las competencias transversales se aplican a todas las industrias y rutas de formación.",
+ items:["Inteligencia artificial y análisis de datos","Robótica y automatización","Programación y desarrollo de software","Sistemas digitales y ciberseguridad","Tecnologías emergentes","Desarrollo de ideas y proyectos","Modelos de negocio y educación financiera","Innovación y gestión de proyectos","Comunicación efectiva, liderazgo y colaboración","Pensamiento crítico, adaptabilidad y aprendizaje continuo","Responsabilidad y ética profesional"]
+}
 };
 
-const dimensions = {
-  aptitudes:{
-    tag:"DIMENSION 1",
-    title:"Aptitudes and Competencies",
-    question:"What can I do?",
-    description:"Discover the student's interests, talents and abilities.",
-    items:["Mathematics and reasoning","Creativity and design","Problem-solving","Communication and teamwork"],
-    field:"aptitudes"
-  },
-  industry:{
-    tag:"DIMENSION 2",
-    title:"Industries and Productive Sectors",
-    question:"Where can I apply my abilities?",
-    description:"Connect student abilities with Venezuela's productive sectors.",
-    items:["Energy, oil and gas","Manufacturing and automation","Agriculture and agroindustry","Construction and maintenance","Health and human services"],
-    field:"industry"
-  },
-  careers:{
-    tag:"DIMENSION 3",
-    title:"Careers and Training Pathways",
-    question:"How do I prepare?",
-    description:"Explore technical careers, training programs, practical experiences and certifications.",
-    items:["Electronics and mechatronics","Robotics and automation","Technical programs lasting 1, 2 or 3 years","Certifications and further education"],
-    field:"careers"
-  },
-  technology:{
-    tag:"DIMENSION 4",
-    title:"Technology, AI and Entrepreneurship",
-    question:"How can I innovate and develop my potential?",
-    description:"Technology and entrepreneurship strengthen all the other dimensions.",
-    items:["Artificial intelligence","Programming and data analysis","Digital design and fabrication","Entrepreneurship and innovation"],
-    field:"technology"
-  }
+function showRing(n){
+ const d=ringInfo[n];
+ document.querySelectorAll(".ring").forEach(el=>el.classList.toggle("active",Number(el.dataset.ring)===n));
+ document.querySelectorAll("[data-select]").forEach(el=>el.classList.toggle("active",Number(el.dataset.select)===n));
+ document.getElementById("ring-detail").innerHTML=`
+ <span class="tag">COMPONENTE ESTRATÉGICO ${n}</span>
+ <h3>${d.title}</h3>
+ <p class="question">${d.question}</p>
+ <p>${d.description}</p>
+ <ul>${d.items.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+}
+document.querySelectorAll(".ring").forEach(el=>el.addEventListener("click",()=>showRing(Number(el.dataset.ring))));
+document.querySelectorAll("[data-select]").forEach(el=>el.addEventListener("click",()=>showRing(Number(el.dataset.select))));
+
+const cityOptions={
+"Lara":["Barquisimeto","Cabudare","Carora"],
+"Zulia":["Maracaibo","Cabimas","Ciudad Ojeda"],
+"Bolívar":["Ciudad Guayana","Ciudad Bolívar","Upata"],
+"Portuguesa":["Guanare","Acarigua","Araure"],
+"Guárico":["San Juan de los Morros","Calabozo","Valle de la Pascua"],
+"Sucre":["Cumaná","Carúpano","Güiria"],
+"Nueva Esparta":["La Asunción","Porlamar","Pampatar"]
+};
+document.getElementById("state").addEventListener("change",function(){
+ const city=document.getElementById("city");
+ city.innerHTML=cityOptions[this.value].map(c=>`<option>${c}</option>`).join("");
+});
+
+const sectorInfo={
+manufactura:{
+ name:"Manufactura e industria",
+ partners:["Empresas manufactureras","Talleres de mantenimiento industrial","Profesionales de electromecánica","Instituciones de formación técnica"],
+ activities:["Visitas a instalaciones y talleres","Mentorías con técnicos e ingenieros","Proyectos de fabricación y mantenimiento","Donación o préstamo de materiales y equipos"]
+},
+electricidad:{
+ name:"Electricidad y energía",
+ partners:["Empresas de instalaciones eléctricas","Técnicos electricistas con credenciales verificables","Proveedores de equipos eléctricos","Centros de formación técnica"],
+ activities:["Demostraciones de seguridad eléctrica","Talleres educativos de circuitos","Charlas sobre instalaciones y energía","Proyectos supervisados de baja tensión"]
+},
+construccion:{
+ name:"Construcción e instalaciones",
+ partners:["Empresas constructoras","Contratistas de instalaciones sanitarias","Profesionales de arquitectura e ingeniería","Talleres de formación en oficios"],
+ activities:["Visitas a obras con protocolos de seguridad","Lectura de planos","Demostraciones de plomería y construcción","Proyectos de medición y diseño"]
+},
+agro:{
+ name:"Agricultura y agroindustria",
+ partners:["Productores agrícolas","Empresas agroindustriales","Técnicos en riego y maquinaria","Centros de investigación agrícola"],
+ activities:["Visitas a unidades productivas","Proyectos de cultivo y riego","Demostraciones de tecnología agrícola","Proyectos de procesamiento de alimentos"]
+},
+logistica:{
+ name:"Logística y transporte",
+ partners:["Empresas de transporte","Operadores logísticos","Empresas de almacenamiento","Especialistas en mantenimiento de flotas"],
+ activities:["Visitas a centros de distribución","Proyectos de inventario y almacenamiento","Charlas sobre logística","Demostraciones de mantenimiento"]
+},
+tecnologia:{
+ name:"Tecnología y telecomunicaciones",
+ partners:["Empresas de tecnología","Proveedores de telecomunicaciones","Técnicos especializados","Instituciones de formación tecnológica"],
+ activities:["Talleres de programación y redes","Mentorías profesionales","Proyectos de robótica y software","Charlas sobre ciberseguridad e inteligencia artificial"]
+}
 };
 
-function updateProfile(){
-  const key=document.getElementById("profile").value;
-  const d=profiles[key];
-  const active=document.getElementById("tag").dataset.dimension || "aptitudes";
-  document.getElementById("connection").textContent=d[dimensions[active].field];
-}
-
-function showDimension(key){
-  const d=dimensions[key];
-  document.getElementById("tag").textContent=d.tag;
-  document.getElementById("tag").dataset.dimension=key;
-  document.getElementById("title").textContent=d.title;
-  document.getElementById("question").textContent=d.question;
-  document.getElementById("description").textContent=d.description;
-  document.getElementById("items").innerHTML=d.items.map(x=>"<li>"+x+"</li>").join("");
-  updateProfile();
-}
-
-function keySelect(event,key){
-  if(event.key==="Enter" || event.key===" "){
-    event.preventDefault();
-    showDimension(key);
-  }
-}
-showDimension("aptitudes");
+document.getElementById("explore").addEventListener("click",()=>{
+ const state=document.getElementById("state").value;
+ const city=document.getElementById("city").value;
+ const s=sectorInfo[document.getElementById("sector").value];
+ document.getElementById("alliance-results").innerHTML=`
+ <h3>${city}, estado ${state}</h3>
+ <h4>${s.name}</h4>
+ <p><strong>Tipos de posibles aliados que la escuela puede investigar y contactar:</strong></p>
+ <ul>${s.partners.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <p><strong>Posibles actividades de colaboración:</strong></p>
+ <ul>${s.activities.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <p class="small-note">Estas son categorías de aliados potenciales, no empresas confirmadas. La escuela debe verificar las organizaciones existentes en su localidad, sus datos de contacto, su capacidad de colaboración y los requisitos de seguridad.</p>`;
+});
 </script>
 </body>
 </html>
